@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Victoria BC Road Test — A Complete Playbook</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --accent: #0b5d3b;
+    --accent-light: #e6f3ec;
+    --warn: #b8341a;
+    --warn-light: #fdeae4;
+    --info: #1c4e80;
+    --info-light: #e4ecf5;
+    --tip: #6b4226;
+    --tip-light: #f7eee4;
+    --rule: #d9d5c8;
+    --code-bg: #f0ede3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 17px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 0;
+  }
+  nav.toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    background: #f3f0e6;
+    border-right: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  nav.toc h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+  }
+  nav.toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: toc;
+  }
+  nav.toc li {
+    counter-increment: toc;
+    margin: 4px 0;
+  }
+  nav.toc li::before {
+    content: counter(toc) ". ";
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  nav.toc a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  main {
+    padding: 40px 60px 100px 60px;
+    max-width: 880px;
+  }
+  header.hero {
+    padding: 30px 0 40px 0;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: 30px;
+  }
+  header.hero h1 {
+    font-size: 42px;
+    margin: 0 0 8px 0;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  header.hero .sub {
+    color: var(--muted);
+    font-size: 18px;
+    font-style: italic;
+  }
+  h2 {
+    font-size: 30px;
+    margin: 50px 0 12px 0;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 22px;
+    margin: 32px 0 8px 0;
+    color: var(--accent);
+  }
+  h4 {
+    font-size: 18px;
+    margin: 22px 0 6px 0;
+  }
+  p, ul, ol { margin: 10px 0; }
+  ul, ol { padding-left: 26px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+
+  .callout {
+    border-left: 4px solid;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout .label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .callout p:first-of-type { margin-top: 0; }
+  .callout p:last-of-type { margin-bottom: 0; }
+
+  .critical {
+    background: var(--warn-light);
+    border-color: var(--warn);
+  }
+  .critical .label { color: var(--warn); }
+
+  .pro-tip {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+  .pro-tip .label { color: var(--accent); }
+
+  .info {
+    background: var(--info-light);
+    border-color: var(--info);
+  }
+  .info .label { color: var(--info); }
+
+  .heads-up {
+    background: var(--tip-light);
+    border-color: var(--tip);
+  }
+  .heads-up .label { color: var(--tip); }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eae6d7;
+    font-weight: 700;
+  }
+  tbody tr:nth-child(even) { background: #f6f3e8; }
+
+  .big-q {
+    background: #ffffff;
+    border: 3px solid var(--warn);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0 40px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .big-q h2 {
+    border: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+    color: var(--warn);
+    font-size: 26px;
+  }
+
+  .step-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .step-list > li {
+    counter-increment: step;
+    padding: 12px 14px 12px 52px;
+    position: relative;
+    margin: 8px 0;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .step-list > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  code, .mono {
+    font-family: "SF Mono", Consolas, Monaco, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.92em;
+  }
+
+  .mnemonic {
+    background: #fff9e0;
+    border: 2px dashed #c9a227;
+    padding: 12px 18px;
+    margin: 14px 0;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  .mnemonic strong { color: #8c6b14; }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    padding: 6px 0 6px 30px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    font-size: 18px;
+    color: var(--accent);
+  }
+
+  .ascii {
+    font-family: "SF Mono", Consolas, Monaco, monospace;
+    background: var(--code-bg);
+    padding: 14px 18px;
+    border-radius: 6px;
+    white-space: pre;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 14px 0;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 2px solid var(--rule);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer h2 { font-size: 20px; border: none; padding: 0; margin-top: 0; }
+  footer ul { font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    main { padding: 20px; }
+    header.hero h1 { font-size: 32px; }
+  }
+
+  @media print {
+    nav.toc { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    main { padding: 0; max-width: 100%; }
+    body { font-size: 11pt; background: #fff; }
+    .callout, .big-q, .step-list > li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#big-question">The April 29 Question</a></li>
+    <li><a href="#logistics">Test Logistics</a></li>
+    <li><a href="#grading">How You'll Be Graded</a></li>
+    <li><a href="#autofail">Automatic Fails</a></li>
+    <li><a href="#top10">Top 10 Reasons People Fail</a></li>
+    <li><a href="#sneaky">Sneaky Mistakes Nobody Warns You About</a></li>
+    <li><a href="#victoria">Victoria: Test Centres &amp; Routes</a></li>
+    <li><a href="#observation">Shoulder Checks &amp; Mirror Cadence</a></li>
+    <li><a href="#lane-change">Lane Changes</a></li>
+    <li><a href="#intersections">Intersections &amp; Turns</a></li>
+    <li><a href="#speed">Speed Zones</a></li>
+    <li><a href="#cyclists">Pedestrians &amp; Cyclists</a></li>
+    <li><a href="#parallel">Parallel Parking</a></li>
+    <li><a href="#hill">Hill Parking (All 4 Scenarios)</a></li>
+    <li><a href="#turns">2-Point and 3-Point Turns</a></li>
+    <li><a href="#pretrip">The Pre-Trip Check</a></li>
+    <li><a href="#examiner">What the Examiner Is Like</a></li>
+    <li><a href="#dayof">Day-Of Tactics</a></li>
+    <li><a href="#mistake">If You Make a Mistake</a></li>
+    <li><a href="#final-checklist">The Final Checklist</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>The Victoria BC Road Test</h1>
+  <div class="sub">A complete playbook for the ICBC Class 5 test — everything you need, nothing you don't.</div>
+</header>
+
+<p>This guide was assembled from ICBC's own documentation, four Victoria-area driving schools, a former examiner's interview on CBC, the <em>Times Colonist</em> driving column, and first-hand accounts from candidates who recently passed or failed. If there's an important detail you need to know, it's in here.</p>
+
+<p><strong>How to read this:</strong> skim the table of contents, then read sections 1–6 first. Those are the "don't skip these" sections. The rest you can dip into as needed. At the end there's a one-page checklist you can print.</p>
+
+<!-- ============ BIG QUESTION ============ -->
+<div class="big-q" id="big-question">
+  <h2>1. The April 29 Question</h2>
+  <p><em>"He booked April 29 but isn't ready. Is it a bad idea to attempt it as a diagnostic?"</em></p>
+
+  <p>Here's the honest answer, with numbers:</p>
+
+  <ul>
+    <li><strong>Cost per attempt:</strong> $50 (paid each time, including retakes).</li>
+    <li><strong>Wait after 1st fail:</strong> <strong>14 days</strong> before he can rebook. So the earliest next test after an April 29 fail would be <strong>May 13, 2026</strong>.</li>
+    <li><strong>Wait after 2nd fail:</strong> 30 days.</li>
+    <li><strong>Wait after 3rd fail:</strong> 60 days, <em>plus</em> he'd have to complete the ICBC Driver Improvement Program before the 4th attempt.</li>
+    <li><strong>First-attempt fail rate:</strong> ~50% across BC. He would not be unusual.</li>
+  </ul>
+
+  <div class="callout info">
+    <span class="label">The real picture</span>
+    <p><strong>What the "practice run" strategy gets you:</strong> real exposure to a real examiner on real Victoria routes, and a scoring sheet showing which categories he lost marks in. That's genuinely useful calibration.</p>
+    <p><strong>What it doesn't get you:</strong> a detailed debrief. Examiners don't coach. You get a marked sheet and a pass/fail. If he fails for one specific critical error in the first 5 minutes, the rest of the test doesn't happen and he learns very little for his $50.</p>
+    <p><strong>The non-obvious risk:</strong> some candidates pick up bad habits from a failed attempt (over-caution, freezing at intersections). Failure can dent confidence more than it teaches.</p>
+  </div>
+
+  <div class="callout pro-tip">
+    <span class="label">Verdict</span>
+    <p>It's not a crazy strategy, but it's not a <em>great</em> one either. $50 and 14 days of lost time for limited feedback. <strong>Much better option:</strong> take one or two $70–100 lessons with a Victoria driving instructor between now and April 29. They'll simulate the test, give you a real debrief, and they know the local routes. If after that he still isn't ready, <em>then</em> the April 29 attempt becomes a low-stakes dry run instead of a gamble.</p>
+    <p>Either way — this guide gives him the full picture of what's being tested, so even if April 29 is "the practice run," he walks in knowing what the examiner is actually looking at.</p>
+  </div>
+</div>
+
+<!-- ============ LOGISTICS ============ -->
+<h2 id="logistics">2. Test Logistics</h2>
+
+<h3>The test itself</h3>
+<ul>
+  <li><strong>Duration:</strong> about 35–45 minutes on the road, plus ~10 minutes for pre-trip and paperwork.</li>
+  <li><strong>Components:</strong> pre-drive vehicle check → on-road driving evaluation.</li>
+  <li><strong>Cost:</strong> $50 per attempt.</li>
+  <li><strong>What you'll drive:</strong> your own vehicle (or a rental / driving-school car). It must be insured, registered, and in safe working order.</li>
+</ul>
+
+<h3>What to bring on test day</h3>
+<ul class="checklist">
+  <li>Government-issued photo ID (the ICBC "Accepted ID" list).</li>
+  <li>Proof of insurance and vehicle registration (keep these in the car).</li>
+  <li>Payment for the $50 test fee.</li>
+  <li>A vehicle that's clean enough that the examiner can see out of every window. Dirty/obscured windows = test declined before it starts.</li>
+  <li>Phone — turned <strong>completely off</strong>, not silent. Any phone interaction during the test is an automatic fail.</li>
+</ul>
+
+<h3>Retake rules</h3>
+<table>
+  <thead><tr><th>Attempt</th><th>Cost</th><th>Mandatory wait after fail</th></tr></thead>
+  <tbody>
+    <tr><td>1st</td><td>$50</td><td>14 days</td></tr>
+    <tr><td>2nd</td><td>$50</td><td>30 days</td></tr>
+    <tr><td>3rd</td><td>$50</td><td>60 days + must complete ICBC Driver Improvement Program before 4th attempt</td></tr>
+  </tbody>
+</table>
+
+<div class="callout info">
+  <span class="label">2026 rule change — probably doesn't apply here</span>
+  <p>Starting summer 2026, BC drivers who already hold a Class 7 Novice (N) licence with a clean driving record will no longer need a second road test to upgrade to Class 5. If your son is in the N-to-5 pipeline, check current ICBC guidance before April 29 — but this applies to people who <em>already have their N</em>, not first-time candidates.</p>
+</div>
+
+<!-- ============ GRADING ============ -->
+<h2 id="grading">3. How You'll Be Graded</h2>
+
+<p>The examiner scores 27 discrete skills organised into 5 categories. Every item matters, but some matter a <em>lot</em> more than others.</p>
+
+<table>
+  <thead><tr><th>Category</th><th>What it covers</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A — Observation</strong> (8 items)</td><td>Shoulder checks, scans, mirror checks, 360° checks, hazard perception</td><td>The #1 category for marks lost. If you fail, it's probably here.</td></tr>
+    <tr><td><strong>B — Space Margin</strong> (12 items)</td><td>Lane position, following distance, stop position, gap selection, crosswalk clearance</td><td>The largest category. Small margin errors add up fast.</td></tr>
+    <tr><td><strong>C — Speed</strong> (9 items)</td><td>Speed maintenance, rolling stops, amber-light decisions, smooth accel/decel, parking brake</td><td>Rolling stops and zone-speed errors are killers.</td></tr>
+    <tr><td><strong>D — Steering</strong> (3 items)</td><td>Hand position, smoothness, wheels-straight-while-waiting</td><td>Short list but experienced drivers trip here.</td></tr>
+    <tr><td><strong>E — Communication</strong> (4 items)</td><td>Signal use, timing (30 m ahead), cancellation</td><td>Forgetting to cancel signals is a chronic problem.</td></tr>
+  </tbody>
+</table>
+
+<h4>How marks are recorded</h4>
+<ul>
+  <li>Errors are logged per maneuver as <strong>full marks</strong> (white box) or <strong>half marks</strong> (coloured box).</li>
+  <li>Two errors in the same maneuver = the block is <strong>circled</strong> — called a "blown maneuver." Several blown maneuvers = fail.</li>
+  <li>ICBC does not publish the exact numeric cutoff; the examiner applies it based on severity and pattern.</li>
+  <li>One <strong>Dangerous Action</strong> or <strong>Violation</strong> (see next section) can end the test instantly regardless of everything else.</li>
+</ul>
+
+<!-- ============ AUTOFAIL ============ -->
+<h2 id="autofail">4. Automatic Fails — The "Test Over" List</h2>
+
+<p>Any of these and the examiner can end the test on the spot. Memorise this list.</p>
+
+<div class="callout critical">
+  <span class="label">Instant test-enders</span>
+  <ul>
+    <li>Requiring the examiner to grab the wheel or verbally stop you to prevent a collision.</li>
+    <li>Forcing another driver or pedestrian to brake, swerve, or take evasive action.</li>
+    <li>Hitting a curb, object, another vehicle, or a pedestrian.</li>
+    <li>Failing to stop at a stop sign (a rolling stop counts).</li>
+    <li>Running a red light.</li>
+    <li>Driving in the wrong lane or wrong direction (including a one-way street).</li>
+    <li>Changing lanes across a solid white line or over a crosswalk.</li>
+    <li>Turning against a "No Right Turn on Red" / "No Left Turn" / etc. sign.</li>
+    <li>Entering an <strong>occupied</strong> crosswalk without stopping (assessment item B7).</li>
+    <li>Failure to yield to a pedestrian.</li>
+    <li>Reversing into an intersection.</li>
+    <li>Using a phone <em>at all</em> during the test.</li>
+    <li>Significantly exceeding the speed limit — especially in school/playground zones.</li>
+    <li>Ignoring or defying examiner instructions.</li>
+  </ul>
+</div>
+
+<div class="callout heads-up">
+  <span class="label">Warning — the test starts before you think it does</span>
+  <p>The ICBC parking lot is part of the test. Candidates have been failed for not shoulder-checking when pulling out of the lot, or for exceeding lot speed on the way to the street. From the moment the examiner is in the passenger seat, assume you're being graded.</p>
+</div>
+
+<!-- ============ TOP 10 ============ -->
+<h2 id="top10">5. Top 10 Reasons People Fail (Ranked)</h2>
+
+<ol>
+  <li><strong>Shoulder check failures.</strong> Missed shoulder check before a lane change, right turn, pulling over, or re-entering traffic. The most common single cause of a fail. Eye-glances don't count — the examiner must <em>see your head turn at least 45°</em>.</li>
+  <li><strong>Speed errors.</strong> Too fast (even 51 in a 50 zone is technically a violation) or too slow (35 in a clear 50 shows lack of confidence). Playground zones are the #1 trap.</li>
+  <li><strong>Intersection observation failures.</strong> Not visibly scanning 360° before entering every intersection. The examiner watches your head, not your eyes.</li>
+  <li><strong>Right-of-way errors.</strong> Pulling out in front of someone who has to react. Almost always an instant fail.</li>
+  <li><strong>Rolling stops.</strong> Slowing but not coming to a full zero at stop signs or before a right-on-red. Wheels must stop rotating.</li>
+  <li><strong>Mirror checks too infrequent.</strong> Target: a conscious check every 5–8 seconds. Experienced drivers are worst at this.</li>
+  <li><strong>Forgetting to cancel turn signals.</strong> Small error, but it accumulates across a 35-minute test.</li>
+  <li><strong>Not applying the parking brake.</strong> Every time you stop for a pull-over and at the end of the test. Some candidates have failed on this alone.</li>
+  <li><strong>Illegal lane changes.</strong> Changing in an intersection or over a crosswalk/solid line. An instant violation.</li>
+  <li><strong>One-handed steering.</strong> Outside of reversing straight, both hands stay on the wheel. This is the top fail point for experienced drivers.</li>
+</ol>
+
+<!-- ============ SNEAKY ============ -->
+<h2 id="sneaky">6. Sneaky Mistakes Nobody Warns You About</h2>
+
+<p>These are the ones that catch <em>everyone</em> by surprise. Read this section twice.</p>
+
+<div class="callout heads-up">
+  <span class="label">The hidden traps</span>
+  <ul>
+    <li><strong>Wheels turned while waiting to turn left.</strong> Keep them straight until you begin the turn. If someone rear-ends you with wheels pre-turned left, you get shoved into oncoming traffic. Assessment item D1 — examiners watch for this specifically.</li>
+    <li><strong>Playground zones apply EVERY day, dawn to dusk.</strong> Not just school days. Not just school hours. <em>Every single day of the year, from sunrise to sunset.</em> 30 km/h. 36 km/h will fail you.</li>
+    <li><strong>You must stop when exiting a parking lot, driveway, back lane, or alley.</strong> Even if visibility is perfect. BC law. Most candidates have never heard this rule.</li>
+    <li><strong>Backup cameras don't replace turning your head.</strong> You must physically turn and look when reversing. Glancing at the screen only = observation failure.</li>
+    <li><strong>Stopping too far back from the line is an error too.</strong> You need to see the intersection clearly, not leave a bus-length of empty road in front of you. But stopping over the line is a violation. Find the zone.</li>
+    <li><strong>Driving too slowly is a scored error.</strong> Under the limit in clear conditions shows you can't integrate with traffic. Assessment item C1.</li>
+    <li><strong>Signals need at least 30 m / 3 seconds of warning</strong> before the action — not flicked on as you begin turning.</li>
+    <li><strong>The turn signal must physically cancel</strong> — flicking the lever off without confirming it caught the detent is still a live signal.</li>
+    <li><strong>Stale green lights.</strong> If a light has been green for a while as you approach, slow and prepare to stop — don't accelerate through on the hope it holds.</li>
+    <li><strong>Seat and mirrors must be adjusted before the examiner is watching.</strong> Do it before they approach the car.</li>
+    <li><strong>Silence from the examiner is not approval.</strong> It's the default mode. If you relax your technique because they haven't said anything, that's when the errors cluster.</li>
+  </ul>
+</div>
+
+<!-- ============ VICTORIA ============ -->
+<h2 id="victoria">7. Victoria: Test Centres &amp; Routes</h2>
+
+<h3>Where the test starts</h3>
+
+<p>Victoria's Class 5 road tests are administered from the ICBC Driver Licensing office at:</p>
+
+<div class="callout info">
+  <span class="label">Primary test centre</span>
+  <p><strong>1150 McKenzie Avenue #1, Victoria (Saanich)</strong><br>
+  Near the Borden Street / McKenzie Avenue intersection.</p>
+</div>
+
+<p>A secondary ICBC office exists at <strong>426 Dunedin Street, Victoria</strong>, and some older sources reference a <strong>955 Wharf Street</strong> location. <em>Confirm the address on your booking confirmation</em> — don't assume.</p>
+
+<h3>What the routes cover</h3>
+
+<p>Routes fan out from McKenzie Ave into four geographic zones, and the examiner picks a route once you're in the car — you don't find out in advance.</p>
+
+<table>
+  <thead><tr><th>Zone</th><th>Known features</th><th>Watch for</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Saanich &amp; Gordon Head</strong></td>
+      <td>Residential streets, 4-way stops, moderate traffic, proximity to UVic</td>
+      <td>Complex intersections near the University of Victoria campus</td>
+    </tr>
+    <tr>
+      <td><strong>Oak Bay &amp; Downtown</strong></td>
+      <td>Older street grid, narrower lanes, parked cars, crosswalk density</td>
+      <td>Pedestrians at every corner; parallel parking candidates</td>
+    </tr>
+    <tr>
+      <td><strong>Westshore corridor</strong> (Colwood, View Royal, Esquimalt, Latoria Blvd)</td>
+      <td>Faster-flowing arterials, merges</td>
+      <td>Gap selection, speed maintenance</td>
+    </tr>
+    <tr>
+      <td><strong>Langford Parkway</strong></td>
+      <td>Multiple roundabouts, busy merges at Millstream Village</td>
+      <td>Roundabout lane discipline, signal-out-of-roundabout rule</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Victoria-specific hotspots</h3>
+<ul>
+  <li><strong>Cyclists in bike lanes.</strong> Victoria has one of the densest cycling networks in Canada. Every right turn requires a shoulder check that specifically scans for a cyclist approaching in the bike lane. This comes up on Victoria routes more than almost anywhere else in BC.</li>
+  <li><strong>Roundabouts (Westshore).</strong> Signal right when exiting. Yield to traffic already in the circle. Don't stop in the circle.</li>
+  <li><strong>School and playground zones.</strong> The Saanich/Gordon Head route area is dense with both. Driving-school sources explicitly identify zone-speed violations as the single most common Victoria fail reason.</li>
+  <li><strong>The parking lot exit itself.</strong> Multiple Victoria schools warn that pulling out of the ICBC lot is often where the first error is logged.</li>
+</ul>
+
+<div class="callout pro-tip">
+  <span class="label">Pre-test drive</span>
+  <p>Get him to drive the area around 1150 McKenzie Avenue — Borden, Shelbourne, Cedar Hill X Rd, down to Hillside, and out toward UVic — at least twice before April 29. Not to "memorise the route" (the examiner varies it) but to make the area feel familiar so nerves don't amplify unfamiliarity.</p>
+</div>
+
+<!-- ============ OBSERVATION ============ -->
+<h2 id="observation">8. Shoulder Checks &amp; Mirror Cadence</h2>
+
+<p>This is the #1 reason people fail. Internalise it until it's autopilot.</p>
+
+<h3>What counts as a shoulder check</h3>
+<ul>
+  <li>A physical head turn of <strong>at least 45°</strong> in the direction of the intended move.</li>
+  <li>The examiner has to <em>see</em> your head rotate. Eye-glances don't count.</li>
+  <li>It's a quick movement, not a stare — half a second, then eyes back on the road.</li>
+</ul>
+
+<h3>Every situation that requires a shoulder check</h3>
+<ul class="checklist">
+  <li>Before every lane change (left or right).</li>
+  <li>Before every right turn (scans for cyclists in the bike lane).</li>
+  <li>Before every left turn at an intersection.</li>
+  <li>Before pulling over to the curb.</li>
+  <li>Before re-entering traffic from a stopped or parked position.</li>
+  <li>Before backing out of a parking space (plus a 360° check).</li>
+  <li>When merging onto a road or highway.</li>
+</ul>
+
+<h3>Every situation requiring a full 360° check</h3>
+<ul class="checklist">
+  <li>Before reversing (parallel parking, reverse stall, backing up anywhere).</li>
+  <li>Before leaving or re-entering traffic from a stopped position.</li>
+  <li>Before beginning parking maneuvers.</li>
+</ul>
+
+<h3>Mirror cadence</h3>
+<ul>
+  <li>Rearview mirror: <strong>every 5–8 seconds</strong> during general driving.</li>
+  <li>Before slowing, braking, or changing position: check mirror <em>before</em> the input.</li>
+  <li>Before every turn: rearview + relevant side mirror.</li>
+</ul>
+
+<h3>The lane-change sequence</h3>
+<div class="mnemonic"><strong>MSM-SM:</strong> Mirror — Signal — Mirror — Shoulder — Move.<br>
+Rearview → side mirror → signal (3 seconds / 30 m) → shoulder check → move → cancel signal.</div>
+
+<!-- ============ LANE CHANGE ============ -->
+<h2 id="lane-change">9. Lane Changes</h2>
+
+<ol class="step-list">
+  <li>Check your <strong>rearview mirror</strong>.</li>
+  <li>Check the <strong>side mirror</strong> on the side you're changing to.</li>
+  <li><strong>Signal</strong> at least 3 seconds or 30 metres before the move.</li>
+  <li><strong>Shoulder check</strong> in the direction of travel.</li>
+  <li>If clear, <strong>move smoothly</strong> into the new lane — no abrupt jerk.</li>
+  <li><strong>Cancel</strong> the signal (confirm it's off).</li>
+</ol>
+
+<div class="callout critical">
+  <span class="label">Never</span>
+  <ul>
+    <li>Change lanes inside an intersection.</li>
+    <li>Change lanes across a solid white line.</li>
+    <li>Change lanes across a crosswalk.</li>
+    <li>Linger in another driver's blind spot on multi-lane roads.</li>
+  </ul>
+</div>
+
+<!-- ============ INTERSECTIONS ============ -->
+<h2 id="intersections">10. Intersections &amp; Turns</h2>
+
+<h3>Left turns (controlled and uncontrolled)</h3>
+<ul>
+  <li>Approach in the correct lane, signal 30 m before.</li>
+  <li>When waiting at the line: <strong>wheels pointed straight ahead.</strong> This is the one non-obvious rule that trips experienced drivers.</li>
+  <li>Yield to all oncoming traffic and to pedestrians in the crosswalk you're turning into.</li>
+  <li>Pick a gap that does NOT force oncoming drivers to slow or swerve.</li>
+  <li>Do not block the crosswalk while waiting.</li>
+  <li>If the light turns amber/red while you're <em>already in</em> the intersection, complete the turn safely — don't stop.</li>
+</ul>
+
+<h3>Right turns</h3>
+<ul>
+  <li>Signal 30 m before.</li>
+  <li>Mirror check → <strong>shoulder check right</strong> (for cyclists in the bike lane — critical in Victoria).</li>
+  <li>Come to a complete stop if there's a sign/light, or slow to a speed matching the corner.</li>
+  <li>Turn into the nearest lane on the cross street.</li>
+  <li>Cancel signal.</li>
+</ul>
+
+<h3>Right on red</h3>
+<ul>
+  <li>Permitted after a <strong>complete stop</strong> and yielding to all traffic, cyclists, and pedestrians.</li>
+  <li><strong>Optional</strong> — waiting for green will not cost you marks. When in doubt, wait.</li>
+  <li>Always obey a "No Turn on Red" sign (turning against one is an automatic fail).</li>
+</ul>
+
+<h3>4-way stops</h3>
+<ul>
+  <li>Come to a <strong>complete stop</strong> behind the stop line. Rolling past it is a C2 error.</li>
+  <li><strong>First to arrive = first to go.</strong></li>
+  <li><strong>Simultaneous arrival:</strong> driver on the right goes first.</li>
+  <li><strong>Simultaneous and facing each other:</strong> both may go straight; if one is turning left, the left-turner yields.</li>
+  <li>Make eye contact with the other drivers to confirm — it's both good practice and the examiner notices.</li>
+</ul>
+
+<div class="mnemonic"><strong>The 4-way rhyme:</strong> "First here, first there. Same time, right goes. Head-on, left yields."</div>
+
+<!-- ============ SPEED ============ -->
+<h2 id="speed">11. Speed Zones</h2>
+
+<table>
+  <thead><tr><th>Zone</th><th>Limit</th><th>When it applies</th><th>Gotcha</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>School zone</strong></td>
+      <td>30 km/h</td>
+      <td>School days, generally 8:00 am – 5:00 pm (some signs post different hours — follow the sign)</td>
+      <td>Doesn't apply on weekends, holidays, or summer break — but verify the posted sign</td>
+    </tr>
+    <tr>
+      <td><strong>Playground zone</strong></td>
+      <td>30 km/h</td>
+      <td><strong>Every day, dawn to dusk, 365 days a year</strong></td>
+      <td>Most candidates think it's only "when kids are around" — it's always</td>
+    </tr>
+    <tr>
+      <td><strong>Residential</strong></td>
+      <td>50 km/h</td>
+      <td>Default inside municipality unless posted otherwise</td>
+      <td>51 is already technically speeding</td>
+    </tr>
+    <tr>
+      <td><strong>Outside municipality</strong></td>
+      <td>80 km/h</td>
+      <td>Default unless posted otherwise</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Smooth speed control</h3>
+<ul>
+  <li><strong>No abrupt acceleration.</strong> Imagine a full cup of coffee on the dash.</li>
+  <li><strong>No sudden braking</strong> unless avoiding a hazard. Plan stops from a distance.</li>
+  <li>Maintain the limit — don't drift 10 km/h under because you're nervous.</li>
+  <li><strong>Cover the brake</strong> (hover your foot over the pedal) when approaching intersections, school zones, bus stops, pedestrians, cyclists, hidden driveways, and parked cars. Assessment item C8.</li>
+  <li><strong>Stale greens:</strong> if it's been green as you approach, slow and be ready to stop.</li>
+</ul>
+
+<!-- ============ CYCLISTS ============ -->
+<h2 id="cyclists">12. Pedestrians &amp; Cyclists</h2>
+
+<ul>
+  <li><strong>Shoulder check right before every right turn</strong> — specifically for cyclists in the bike lane. In Victoria this is the single highest-frequency test item.</li>
+  <li><strong>Never enter or stop in a bike lane</strong> unless turning across it or as signage permits.</li>
+  <li><strong>Stop behind the stop line</strong> at every crosswalk — don't block pedestrians waiting to cross.</li>
+  <li><strong>Yield to pedestrians at every uncontrolled crosswalk.</strong> If there's any doubt, stop.</li>
+  <li><strong>Entering an occupied crosswalk = instant fail (B7).</strong></li>
+  <li><strong>Buses:</strong> when a bus signals to re-enter traffic from a stop, yield to it.</li>
+  <li><strong>Emergency vehicles:</strong> pull right and stop. If passing stopped emergency vehicles on a road &lt; 80 km/h, slow to 40 km/h. Don't follow within 150 m.</li>
+</ul>
+
+<!-- ============ PARALLEL ============ -->
+<h2 id="parallel">13. Parallel Parking</h2>
+
+<p>This is a set-piece. Memorise the steps. The examiner is <strong>not timing you</strong> — slow and correct beats fast and sloppy.</p>
+
+<ol class="step-list">
+  <li><strong>Signal right.</strong> Pull up alongside the car ahead of your target space, about 1 metre off it, parallel. Align your rear quarter window with their tail light. Stop.</li>
+  <li>Do a <strong>full 360° observation check.</strong></li>
+  <li>Shift to <strong>Reverse</strong>. Turn the wheel <strong>fully right</strong>. Reverse slowly until you're at about a 45° angle to the curb.</li>
+  <li>Turn the wheel <strong>fully left</strong>. Continue reversing slowly until the car is parallel to the curb.</li>
+  <li><strong>Straighten the wheels.</strong> Inch forward to centre in the space if needed.</li>
+  <li>Apply the <strong>parking brake.</strong> Final position: within 30 cm of the curb.</li>
+</ol>
+
+<div class="ascii">
+Before:                    After:
+           [ahead car]              [ahead car]
+  ----------                 ----------
+            |← ~1m →|                  [ YOU ]
+           [ YOU ]         ----------
+  ----------                within 30cm of curb
+  curb                      curb
+</div>
+
+<div class="callout pro-tip">
+  <span class="label">Tip</span>
+  <p>Practise until he can do it in one attempt without "dry-steering" (turning the wheel while stationary). If he needs to pull forward and try again, that's fine — ICBC allows adjustments, but clean one-shot parking demonstrates competence.</p>
+</div>
+
+<!-- ============ HILL ============ -->
+<h2 id="hill">14. Hill Parking — All 4 Scenarios</h2>
+
+<p>The logic: <em>if the brakes fail, where do the wheels send the car?</em> Answer: not into traffic.</p>
+
+<table>
+  <thead><tr><th>Scenario</th><th>Wheel direction</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Downhill, with curb</strong></td><td>Turn wheels <strong>toward the curb</strong> (right)</td><td>Front tire jams against curb, car stops</td></tr>
+    <tr><td><strong>Uphill, with curb</strong></td><td>Turn wheels <strong>away from curb</strong> (left)</td><td>If car rolls back, rear tire catches the curb</td></tr>
+    <tr><td><strong>Downhill, no curb</strong></td><td>Turn wheels <strong>toward the road edge</strong> (right)</td><td>Car rolls off the road, not into traffic</td></tr>
+    <tr><td><strong>Uphill, no curb</strong></td><td>Turn wheels <strong>toward the road edge</strong> (right)</td><td>Car rolls off the road, not into traffic</td></tr>
+  </tbody>
+</table>
+
+<div class="mnemonic"><strong>The rule:</strong> "Curb blocks the roll. No curb? Aim for the ditch."</div>
+
+<p><strong>In all four scenarios:</strong> set the <strong>parking brake</strong>, leave the transmission in <strong>Park</strong> (automatic) or first gear / reverse (manual).</p>
+
+<!-- ============ TURNS ============ -->
+<h2 id="turns">15. 2-Point and 3-Point Turns</h2>
+
+<h3>3-Point Turn (Y-turn)</h3>
+<ol class="step-list">
+  <li><strong>Signal right.</strong> Mirror + shoulder check right. Pull over to the right curb and stop.</li>
+  <li><strong>Signal left.</strong> Mirror + shoulder check left. Wheel hard left, move slowly forward across the road, stop near the opposite curb or centre line.</li>
+  <li><strong>Shift to Reverse.</strong> Shoulder check + 360°. Wheel hard right, reverse slowly back toward the original curb, stop before touching.</li>
+  <li><strong>Shift to Drive.</strong> Signal left, shoulder check left, proceed in the new direction. Cancel signal.</li>
+</ol>
+
+<h3>2-Point Turn (using a driveway or side street)</h3>
+<ol class="step-list">
+  <li><strong>Signal right.</strong> Mirror + shoulder check. Pull into a driveway or side road on the right. Stop.</li>
+  <li><strong>360° check.</strong> Shift to Reverse.</li>
+  <li>Back out slowly into the road, turning the wheel to align with the new direction. Shoulder check both ways while reversing.</li>
+  <li>Shift to Drive, signal if needed, proceed.</li>
+</ol>
+
+<!-- ============ PRE-TRIP ============ -->
+<h2 id="pretrip">16. The Pre-Trip Check</h2>
+
+<p>Before the road portion begins, the examiner expects you to demonstrate that the vehicle is safe. He should be able to talk through or physically check each of these:</p>
+
+<ul class="checklist">
+  <li><strong>Tires</strong> — visibly inflated, no obvious damage.</li>
+  <li><strong>Brakes</strong> — firm pedal when pressed (check before moving).</li>
+  <li><strong>Horn</strong> — short toot to confirm it works.</li>
+  <li><strong>Headlights</strong> — low and high beam.</li>
+  <li><strong>Turn signals</strong> — left and right.</li>
+  <li><strong>Brake lights</strong> — have someone confirm, or use reflection.</li>
+  <li><strong>Hazard lights.</strong></li>
+  <li><strong>Windshield wipers</strong> — all speeds including intermittent.</li>
+  <li><strong>Front and rear defroster.</strong></li>
+  <li><strong>Mirrors adjusted</strong> — side and rearview.</li>
+  <li><strong>Seat adjusted</strong> for proper reach.</li>
+  <li><strong>Seatbelt</strong> — on, and confirm examiner is belted before moving.</li>
+  <li><strong>Windows</strong> clear of obstruction, no illegal tint.</li>
+</ul>
+
+<div class="callout pro-tip">
+  <span class="label">Habit to build</span>
+  <p>Do this exact sequence every time he gets in the car for the next week. By April 29 it should be automatic — not something he thinks about, just something he does.</p>
+</div>
+
+<!-- ============ EXAMINER ============ -->
+<h2 id="examiner">17. What the Examiner Is Like</h2>
+
+<p>Knowing what to expect removes half the stress. Examiners are trained to behave in specific ways:</p>
+
+<ul>
+  <li><strong>They are mostly silent.</strong> They give navigation instructions and nothing else. No coaching, no warnings, no hints. If you make a mistake they likely won't say anything — they'll just mark it.</li>
+  <li><strong>They have a flat, neutral demeanour.</strong> This is trained behaviour so they don't influence candidates. It is <em>not</em> hostility. Don't read emotion into their face.</li>
+  <li><strong>They are watching your head, not your eyes.</strong> If you want credit for a check, turn your head visibly.</li>
+  <li><strong>They will not try to trick you.</strong> Navigation instructions are clear. If an instruction is ambiguous, <em>ask them to repeat it</em> — that's fine and preferable to guessing.</li>
+  <li><strong>They will not rescue you.</strong> If you're about to do something illegal (but not dangerous) they may let you do it and mark it as a fail. If you're about to cause a collision they will intervene — and that intervention is the worst possible outcome.</li>
+  <li><strong>They are not timing your parking maneuvers.</strong> Take your time. Rush errors are way more common than slowness errors.</li>
+  <li><strong>Examiner variability is real.</strong> Some are stricter than others. You can't control this. Assume the strictest possible grader and drive accordingly.</li>
+</ul>
+
+<div class="callout heads-up">
+  <span class="label">The silence trap</span>
+  <p>Candidates often interpret silence as a good sign and relax their technique 15 minutes in. <strong>This is when errors cluster.</strong> Maintain the same deliberate routine for the entire test. The examiner's silence says nothing about how you're doing.</p>
+</div>
+
+<!-- ============ DAY-OF ============ -->
+<h2 id="dayof">18. Day-Of Tactics</h2>
+
+<h3>The morning</h3>
+<ul class="checklist">
+  <li>Sleep well the night before. No caffeine overload.</li>
+  <li>Eat a proper breakfast — hunger + nerves = mistakes.</li>
+  <li>Drive somewhere for 20–30 minutes before the test. <strong>Don't let the test be the first time he's behind the wheel that day.</strong></li>
+  <li>Phone <strong>off</strong> (not silent) before entering the car. In the glove box is safest.</li>
+  <li>Arrive 15–20 minutes early. Use the bathroom.</li>
+  <li>Have all documents ready (ID, insurance, registration, payment) — not scrambling at the counter.</li>
+</ul>
+
+<h3>In the car before the examiner arrives</h3>
+<ul class="checklist">
+  <li>Seat adjusted, mirrors adjusted, seatbelt on.</li>
+  <li>Know where the hazards, wipers, headlights, high beams, defrosters, and horn are without looking.</li>
+  <li>Fuel tank at least ¼ full (an empty warning light mid-test looks bad).</li>
+  <li>Dash clear of clutter that could block view.</li>
+</ul>
+
+<h3>During the test</h3>
+<ul>
+  <li><strong>Treat examiner instructions like a GPS.</strong> Listen → confirm → signal → execute.</li>
+  <li><strong>Don't make conversation.</strong> Polite "yes / no / understood" only.</li>
+  <li><strong>Don't ask "how am I doing?"</strong> They won't tell you.</li>
+  <li><strong>If an instruction is unclear, ask for it again.</strong> Safer than guessing.</li>
+  <li><strong>If you miss a turn, don't panic.</strong> Don't brake hard or cut across lanes. The examiner will simply re-route. Missing a turn is not a fail; the unsafe correction is.</li>
+  <li><strong>Breathe.</strong> Consciously. It works.</li>
+</ul>
+
+<!-- ============ MISTAKE ============ -->
+<h2 id="mistake">19. If You Make a Mistake</h2>
+
+<p>You will make at least one. Everybody does. What matters is what happens next.</p>
+
+<div class="callout pro-tip">
+  <span class="label">The 3-second reset</span>
+  <ol>
+    <li><strong>Acknowledge it internally.</strong> One beat. "That was a missed shoulder check. OK."</li>
+    <li><strong>Let it go.</strong> Don't replay it. Don't catastrophise. One error almost never fails a test.</li>
+    <li><strong>Reset your routine.</strong> Mirrors every 5–8 seconds. Signal ahead of every maneuver. Shoulder check on everything. Back to autopilot.</li>
+  </ol>
+</div>
+
+<p>What <em>actually</em> fails tests is the <em>cascade</em>: one mistake → candidate fixates → makes a second mistake from distraction → loses confidence → makes a third. A single observation failure followed by 20 minutes of clean driving is usually fine. Three observation failures in 5 minutes is a fail.</p>
+
+<p>If the examiner verbally prompts you about something ("You should have shoulder checked there"), treat it as free coaching — <strong>do not repeat that error for the rest of the test</strong>. Repeated errors in the same category after a prompt are a strong fail signal.</p>
+
+<!-- ============ FINAL CHECKLIST ============ -->
+<h2 id="final-checklist">20. The Final Checklist (Print This)</h2>
+
+<h4>The night before</h4>
+<ul class="checklist">
+  <li>Review this guide end to end.</li>
+  <li>Fuel tank topped up.</li>
+  <li>Clean windows inside and out.</li>
+  <li>ID, insurance, registration, payment organised in a folder.</li>
+  <li>Alarm set. Sleep by 10.</li>
+</ul>
+
+<h4>The morning of</h4>
+<ul class="checklist">
+  <li>Breakfast.</li>
+  <li>20–30 minutes of driving before heading to ICBC.</li>
+  <li>Phone turned OFF before getting in the car.</li>
+  <li>Arrive 15–20 minutes early.</li>
+</ul>
+
+<h4>In the car, before the examiner gets in</h4>
+<ul class="checklist">
+  <li>Seat, mirrors, seatbelt.</li>
+  <li>Know the location of hazards, wipers, lights, defroster, horn.</li>
+</ul>
+
+<h4>While driving — the mental loop</h4>
+<ul class="checklist">
+  <li>Mirrors every 5–8 seconds.</li>
+  <li>Signal 30 m / 3 seconds before every move.</li>
+  <li>Shoulder check before every lane change, turn, pull-over, re-entry.</li>
+  <li>360° before every reverse.</li>
+  <li>Complete stop — wheels stopped — at every stop sign and red light.</li>
+  <li>Wheels straight while waiting to turn left.</li>
+  <li>Both hands on the outside of the wheel at 9 &amp; 3.</li>
+  <li>Cover the brake near hazards.</li>
+  <li>Cancel every signal.</li>
+  <li>Parking brake every time you stop for a pull-over and at the end.</li>
+  <li>Phone stays off.</li>
+</ul>
+
+<h4>The one-liner</h4>
+<div class="mnemonic"><strong>"Look. Signal. Check. Move. Cancel."</strong> Every time. Every maneuver. For 35 minutes.</div>
+
+<!-- ============ SOURCES ============ -->
+<footer id="sources">
+  <h2>Sources</h2>
+  <p>This guide synthesises content from the following sources. Where sources conflicted (notably the retake waiting period), I used the most authoritative figure.</p>
+
+  <h4>Official ICBC &amp; BC Government</h4>
+  <ul>
+    <li><a href="https://icbc.com/driver-licensing/visit-dl-office/Fees">ICBC — Driver Licensing Fees</a></li>
+    <li><a href="https://icbc.com/driver-licensing/visit-dl-office/Book-a-road-test">ICBC — Book a Road Test</a></li>
+    <li><a href="https://icbc.com/driver-licensing/new-drivers/Get-your-full-licence">ICBC — Get Your Full Licence</a></li>
+    <li><a href="https://icbc.com/driver-licensing/new-drivers/graduated-licensing-program-changes">ICBC — 2026 Graduated Licensing Program Changes</a></li>
+    <li><a href="https://www.icbc.com/brochures/reexam-road-test">ICBC — Need an ICBC Re-Exam Road Test?</a></li>
+    <li><a href="https://icbc.com/about-icbc/newsroom/2019-may15-interview-with-a-driver-examiner">ICBC — Interview with a Driver Examiner</a></li>
+    <li><a href="https://news.gov.bc.ca/releases/2025PSSG0009-000346">BC Government — Graduated Licensing Changes announcement</a></li>
+  </ul>
+
+  <h4>Journalism</h4>
+  <ul>
+    <li><a href="https://www.cbc.ca/news/canada/british-columbia/how-to-pass-your-icbc-road-test-on-the-1st-try-according-to-a-former-examiner-1.6883967">CBC News — How to pass your ICBC road test on the 1st try, according to a former examiner</a></li>
+    <li><a href="https://www.timescolonist.com/driving/john-ducker-preparedness-the-key-to-passing-driving-test-7274478">Times Colonist (Victoria) — John Ducker: Preparedness the key to passing driving test</a></li>
+    <li><a href="https://www.moneysense.ca/spend/shopping/auto/the-cost-of-getting-your-bc-drivers-licence/">MoneySense — The cost of getting your BC driver's licence</a></li>
+  </ul>
+
+  <h4>Victoria-area and BC driving schools</h4>
+  <ul>
+    <li><a href="https://www.skydrivingschool.ca/how-to-pass-icbc-road-test-victoria-bc/">Sky Driving School — How to Pass the ICBC Road Test in Victoria BC</a></li>
+    <li><a href="https://www.skydrivingschool.ca/uphill-and-downhill-parking/">Sky Driving School — Uphill and Downhill Parking</a></li>
+    <li><a href="https://www.skydrivingschool.ca/parallel-parking-icbc-tips/">Sky Driving School — Parallel Parking for the ICBC Road Test</a></li>
+    <li><a href="https://www.visafetycouncil.com/icbc-road-test">Vancouver Island Safety Council — ICBC Road Test</a></li>
+    <li><a href="https://www.westcoastdrivertraining.com/icbc-road-test-locations-vancouver-island/">West Coast Driver Training — ICBC Road Test Locations Vancouver Island</a></li>
+    <li><a href="https://safehomedrivingschool.ca/2023/12/29/understanding-the-27-skills-required-for-the-icbc-class-5-7-road-test/">SafeHome Driving School — Understanding the 27 Skills Required for the ICBC Class 5/7 Road Test</a></li>
+    <li><a href="https://safehomedrivingschool.ca/2023/11/27/understanding-how-examiners-determine-class-5-7-road-test-results/">SafeHome Driving School — Understanding How Examiners Determine Class 5/7 Road Test Results</a></li>
+    <li><a href="https://www.valleydrivingschool.com/blog/main/how-to-understand-icbc-road-test-results">Valley Driving School — How to Understand ICBC Road Test Results</a></li>
+    <li><a href="https://www.valleydrivingschool.com/blog/main/why-parallel-parking-is-still-one-of-the-most-tested-icbc-skills">Valley Driving School — Why Parallel Parking Is Still One of the Most Tested ICBC Skills</a></li>
+    <li><a href="https://drivinginstructorblog.com/icbc-road-test-tips/">BC Driving Instructor Blog — ICBC Road Test Tips &amp; FAQs</a></li>
+    <li><a href="https://onroaddrivingschool.ca/icbc-road-test-class-5/">On Road Driving School — ICBC Road Test Class 5 Guide</a></li>
+    <li><a href="https://onroaddrivingschool.ca/icbc-class-5-road-test-checklist/">On Road Driving School — ICBC Class 5 Road Test Checklist</a></li>
+    <li><a href="https://www.actrondriving.com/post/icbc-class-5-road-test-guide">Actron Driving — Ultimate Guide to Passing Your ICBC Class 5 Road Test</a></li>
+  </ul>
+
+  <h4>Other</h4>
+  <ul>
+    <li><a href="https://flashpath.app/bc/articles/bc_driving-test-mistakes/">FlashPath — Automatic Fail: 7 Common Mistakes to Avoid on Your BC Road Test</a></li>
+    <li><a href="https://tests.ca/beginner-drivers/icbc-road-test-how-to-pass/">tests.ca — ICBC Road Test: How to Pass in 2026</a></li>
+    <li><a href="https://kruzee.com/blog/bc-drivers-license/icbc-road-test-examination-sheet-explained/">Kruzee — The ICBC Road Test Examination Sheet Explained</a></li>
+    <li><a href="https://www.canadavisa.com/canada-immigration-discussion-board/threads/icbc-class-5-road-test-fail.613220/">Canada Immigration Forum — ICBC Class 5 Road Test Fail (first-hand accounts)</a></li>
+    <li><a href="https://kinginsurance.ca/2026-class-5-license-changes-in-b-c-how-do-they-affect-international-drivers-who-failed-the-road-test-once/">King Insurance — 2026 Class 5 Licence Changes in BC</a></li>
+  </ul>
+
+  <p style="margin-top:40px;"><em>Compiled April 2026. Confirm the fee, retake wait periods, and test-centre address directly with ICBC before the test — official policies can change and this guide is a study aid, not an official document.</em></p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
